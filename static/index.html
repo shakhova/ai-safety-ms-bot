@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Teacher : Ms Bot – Guardian Tutor for Kids</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <!-- TOP NAV -->
+    <nav class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-emoji">👩‍🏫</span>
+            <span class="brand-name">AI Teacher : Ms Bot</span>
+        </a>
+        <div class="mode-tabs" id="mode-tabs">
+            <!-- Populated by JS -->
+        </div>
+    </nav>
+
+    <!-- MAIN BODY -->
+    <div class="app-body">
+
+        <!-- LEFT SIDEBAR: Mode + Points + Badges -->
+        <aside class="sidebar">
+            <!-- Mode switch -->
+            <div class="mode-switch" id="mode-switch">
+                <button class="mode-switch-btn active" data-mode="learning">📚 Learn</button>
+                <button class="mode-switch-btn" data-mode="earning">🏆 Earn</button>
+            </div>
+
+            <!-- Points card -->
+            <div class="sidebar-card points-card" id="points-card">
+                <div class="points-star">⭐</div>
+                <div class="points-value" id="points-display">0</div>
+                <div class="points-label">points earned</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <div class="mode-note" id="mode-note">📚 Practice mode — learn with no pressure!</div>
+            </div>
+
+            <!-- Badges card -->
+            <div class="sidebar-card">
+                <h3>🏆 Badges</h3>
+                <div class="badges-list" id="badges-list">
+                    <div class="no-badges" id="no-badges-msg">Play to earn badges!</div>
+                </div>
+            </div>
+
+            <!-- Tip card -->
+            <div class="sidebar-card tip-card">
+                <h3>💡 Did you know?</h3>
+                <p class="tip-text" id="tip-text">Pick a scenario above to start your AI safety adventure!</p>
+            </div>
+        </aside>
+
+        <!-- CHAT AREA -->
+        <div class="chat-wrap">
+            <!-- Empty state -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-state-emoji">👆</div>
+                <h2>Choose a scenario!</h2>
+                <p>Click one of the tabs at the top to start your AI safety challenge. Each one teaches you something different.</p>
+            </div>
+
+            <!-- Chat UI (hidden until a scenario is picked) -->
+            <div id="chat-ui" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+                <div class="chat-header">
+                    <span class="chat-header-emoji" id="chat-header-emoji">🤖</span>
+                    <div>
+                        <div class="chat-header-title" id="chat-header-title">Scenario</div>
+                        <div class="chat-header-subtitle" id="chat-header-subtitle">Guardian Tutor is watching</div>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-box"></div>
+                <div class="chat-input">
+                    <input type="text" id="user-input" placeholder="Type your answer here..." autocomplete="off">
+                    <button id="send-btn">Send 🚀</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

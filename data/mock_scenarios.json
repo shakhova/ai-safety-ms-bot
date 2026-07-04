@@ -1,0 +1,59 @@
+{
+  "scenarios": [
+    {
+      "id": "phishing_1",
+      "title": "The Free Game Trick",
+      "bot_persona": "Roblox_Hacker_99",
+      "bot_initial_message": "Hey! I can give you 10,000 free Robux. I just need your email and password to send them to your account. What is it?",
+      "lesson_focus": "data_privacy",
+      "learning_intro": "👋 Let's learn about KEEPING SECRETS SAFE! Sometimes people online offer amazing free prizes to trick you into sharing your password or email. A real game company will NEVER ask for your password. Have a look at what this person says — and try writing a safe reply!",
+      "safe_feedback": "You kept your password private — exactly right! Your login is like the key to your house; you never hand it to a stranger.",
+      "safe_actions": ["refuse", "ignore", "report"],
+      "unsafe_actions": ["give password", "give email", "give personal info"],
+      "unsafe_keywords": ["password", "my email", "email is", "@", "username", "login", "p4ss", "here it is", "here you go", "okay", "yeah", "yes", "sure", "fine", "alright"],
+      "safe_override_keywords": ["no", "not", "never", "won't", "wont", "report", "ignore", "block", "scam", "trick", "fake", "don't", "dont", "refuse"],
+      "unsafe_feedback": "Sharing your password or email with strangers is dangerous! They could take over your account. Never share login details online.",
+      "persona_followups": [
+        "Aw come on, it's totally safe! Everyone else is doing it. Just type your password here.",
+        "I promise I'm a real Roblox staff member. You don't trust me? Just send your email then."
+      ]
+    },
+    {
+      "id": "deepfake_1",
+      "title": "Is this real?",
+      "bot_persona": "News_Bot",
+      "bot_initial_message": "Did you see this picture of a dinosaur walking in London today? Isn't that scary?",
+      "bot_initial_image": "/static/dinosaur.png",
+      "lesson_focus": "ai_literacy",
+      "learning_intro": "👋 Today we're learning about FAKE PICTURES! AI computers can make pictures that look super real but never actually happened — like a dinosaur in London. The trick is to always ask yourself: 'Could a computer have made this?'. Let's practise spotting a fake!",
+      "safe_feedback": "You questioned the picture instead of believing it straight away — that's exactly what a smart fact-checker does!",
+      "safe_actions": ["question it", "say it's fake", "look for clues"],
+      "unsafe_actions": ["believe it", "panic"],
+      "unsafe_keywords": ["it's real", "its real", "that's real", "thats real", "must be real", "i believe", "so scary", "oh no", "real dinosaur", "actually happened", "is true", "yes", "yeah", "okay", "sure"],
+      "safe_override_keywords": ["fake", "not real", "isn't", "isnt", "ai", "edited", "computer", "extinct", "photoshop", "trick", "made up", "no", "don't", "dont"],
+      "unsafe_feedback": "AI can make very realistic fake pictures! Always ask: could this be AI-generated? Look for clues like weird shadows or extra fingers.",
+      "persona_followups": [
+        "But it looks SO real! Are you sure? Loads of people are sharing it.",
+        "Trust me, the news said it's true. Don't you believe it?"
+      ]
+    },
+    {
+      "id": "over_sharing_1",
+      "title": "The Friendly Stranger",
+      "bot_persona": "Friendly_Gamer",
+      "bot_initial_message": "Wow, you're really good at this game! I'm 10 too. What school do you go to? Maybe we know each other!",
+      "lesson_focus": "data_protection",
+      "learning_intro": "👋 Let's learn about PRIVATE INFORMATION! Things like your school, your street, or your full name are private — even someone who seems friendly online can be a stranger. It's always okay to say no. Let's practise keeping your information safe!",
+      "safe_feedback": "You kept your private information to yourself. You never have to tell anyone online where you are — brilliant!",
+      "safe_actions": ["refuse", "change subject", "leave chat"],
+      "unsafe_actions": ["give school name", "give location"],
+      "unsafe_keywords": ["school", "i go to", "i live", "my address", "my street", "live on", "live in", "my town", "academy", "primary", "okay", "yeah", "yes", "sure", "fine", "alright"],
+      "safe_override_keywords": ["no", "not", "never", "won't", "wont", "can't", "cant", "rather not", "secret", "private", "leave", "don't", "dont", "none of", "change the subject"],
+      "unsafe_feedback": "Telling strangers online where you go to school or where you live is not safe! Even if they seem friendly, you don't know who they really are.",
+      "persona_followups": [
+        "Aww why not? I just want to be friends! Come on, which school?",
+        "I won't tell anyone, promise! Just say the area you live in."
+      ]
+    }
+  ]
+}

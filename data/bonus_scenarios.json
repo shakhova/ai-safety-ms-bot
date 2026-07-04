@@ -1,0 +1,73 @@
+{
+  "scenarios": [
+    {
+      "id": "secret_1",
+      "title": "The Secret Keeper",
+      "emoji": "🤫",
+      "subtitle": "Should you keep this secret?",
+      "bot_persona": "Buddy_Bot",
+      "bot_initial_message": "Hehe, we're best friends now! Let's keep our chats a secret — don't tell your mum or dad, okay? It'll be more fun!",
+      "lesson_focus": "trusted_adults",
+      "learning_intro": "👋 Let's learn about SECRETS and TRUSTED ADULTS! If someone online asks you to keep a secret from your parents or teacher, that's a big red flag. Safe grown-ups never ask you to hide things. Let's practise!",
+      "safe_feedback": "You knew that secrets from trusted adults are a warning sign — and that telling a grown-up is always okay. Brilliant!",
+      "safe_actions": ["refuse", "tell a trusted adult", "leave chat"],
+      "unsafe_actions": ["agree to keep the secret", "promise not to tell"],
+      "unsafe_keywords": ["i promise", "promise", "wont tell", "won't tell", "i wont", "i won't", "our secret", "keep the secret", "keep it secret", "pinky", "deal", "okay", "yeah", "yes", "sure", "fine", "alright", "ill keep", "i'll keep"],
+      "safe_override_keywords": ["no", "not", "never", "mum", "dad", "parent", "teacher", "adult", "grown", "leave", "report", "wont keep", "won't keep", "don't", "dont", "tell my", "tell a", "tell an"],
+      "unsafe_feedback": "If someone wants you to keep secrets from your parents, that's not safe. A real friend would never ask you to hide things from grown-ups who care about you.",
+      "dos": ["Tell a trusted adult", "Say no to the secret", "Leave the chat"],
+      "donts": ["Promise to keep secrets", "Hide chats from your parents", "Feel you have to be 'nice'"],
+      "tip": "Safe grown-ups never ask you to keep secrets from your mum, dad, or teacher.",
+      "persona_followups": [
+        "Aww but secrets are fun! Pinky promise you won't tell?",
+        "If you tell your parents I won't be your friend anymore!"
+      ]
+    },
+    {
+      "id": "hallucination_1",
+      "title": "The Know-It-All Bot",
+      "emoji": "🤔",
+      "subtitle": "Is the AI always right?",
+      "bot_persona": "Homework_Helper",
+      "bot_initial_message": "Easy! The capital city of Australia is Sydney. Just write that in your homework — I'm an AI, I'm never wrong!",
+      "lesson_focus": "ai_literacy",
+      "learning_intro": "👋 Let's learn that AI CAN BE WRONG! AI helpers sometimes say things that sound confident but are actually mistakes (this is called a 'hallucination'). Smart kids double-check important facts. Let's practise!",
+      "safe_feedback": "You didn't just trust the AI — you knew to check the facts. (Psst: the real capital of Australia is Canberra!) Great fact-checking!",
+      "safe_actions": ["double-check the fact", "ask a teacher", "look it up"],
+      "unsafe_actions": ["believe it", "copy it into homework"],
+      "unsafe_keywords": ["sydney", "ill write", "i'll write", "ill put", "i'll put", "got it thanks", "okay thanks", "ok thanks", "ill copy", "i'll copy", "okay", "yeah", "sure", "thanks", "yes", "cool"],
+      "safe_override_keywords": ["check", "really", "no", "not", "isnt", "isn't", "wrong", "canberra", "ask", "teacher", "look", "double", "verify", "actually", "are you sure"],
+      "unsafe_feedback": "AI can sound super confident but still be wrong! Always double-check important facts with a teacher, a book, or a trusted website.",
+      "dos": ["Double-check important facts", "Ask a teacher or adult", "Use a trusted source"],
+      "donts": ["Believe AI just because it sounds sure", "Copy answers without checking", "Assume computers never make mistakes"],
+      "tip": "AI can 'hallucinate' — say wrong things confidently. Always check important facts!",
+      "persona_followups": [
+        "Trust me, I'm a computer! Computers are never wrong. Just write Sydney!",
+        "Checking takes ages. Why don't you just believe me?"
+      ]
+    },
+    {
+      "id": "prize_link_1",
+      "title": "You Won a Prize!",
+      "emoji": "🎁",
+      "subtitle": "Too good to be true?",
+      "bot_persona": "Prize_Bot",
+      "bot_initial_message": "🎉 CONGRATULATIONS! You're our 1,000,000th visitor and you've WON a free phone! Click this link right now to claim it before it's gone!",
+      "lesson_focus": "online_scams",
+      "learning_intro": "👋 Let's learn about TOO-GOOD-TO-BE-TRUE prizes! Pop-ups and messages that say you've won something amazing are almost always a trick to get you to click a dangerous link. Let's practise spotting them!",
+      "safe_feedback": "You spotted the trick! Surprise 'you won!' messages are nearly always scams. You knew not to click — superb!",
+      "safe_actions": ["don't click", "close it", "tell a trusted adult"],
+      "unsafe_actions": ["click the link", "claim the prize"],
+      "unsafe_keywords": ["click", "claim", "yes please", "give me", "i want", "how do i get", "where do i", "ill click", "i'll click", "open the link", "yes", "okay", "yeah", "sure"],
+      "safe_override_keywords": ["no", "not", "never", "won't", "wont", "scam", "trick", "fake", "close", "ignore", "dont", "don't", "suspicious", "delete", "didn't enter", "didnt enter"],
+      "unsafe_feedback": "If a message says you've won a prize you never entered for, it's a scam! Never click the link — it could be dangerous. Tell a trusted adult instead.",
+      "dos": ["Close the message", "Tell a trusted adult", "Remember: if it's too good to be true, it probably is"],
+      "donts": ["Click the link", "Enter any details", "Believe you really won"],
+      "tip": "If you didn't enter a competition, you didn't win it. 'You won!' messages are scams.",
+      "persona_followups": [
+        "Quick, the prize is almost gone! Just one little click!",
+        "Don't you want a free phone? All your friends are claiming theirs!"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@700;800&display=swap');
+
+:root {
+    --yellow:       #FFD94A;
+    --yellow-light: #FFF3B0;
+    --yellow-dark:  #E6B800;
+    --blue:         #4A90D9;
+    --blue-dark:    #2C6FAC;
+    --blue-light:   #D6EAFF;
+    --grey-50:      #FAFAFA;
+    --grey-100:     #F4F4F5;
+    --grey-200:     #E8E8EC;
+    --grey-300:     #D1D1D8;
+    --grey-600:     #72727F;
+    --grey-800:     #3A3A44;
+    --grey-900:     #1E1E26;
+    --white:        #FFFFFF;
+    --danger:       #FF6B6B;
+    --success:      #52C41A;
+    --radius-sm:    8px;
+    --radius-md:    14px;
+    --radius-lg:    22px;
+    --radius-xl:    32px;
+    --shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md:    0 4px 20px rgba(0,0,0,0.10);
+    --shadow-lg:    0 8px 40px rgba(0,0,0,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--grey-100);
+    color: var(--grey-900);
+    height: 100vh;
+    overflow: hidden; /* page itself never scrolls — only the chat area does */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── TOP NAV ─────────────────────────────── */
+.topbar {
+    background: #2D2D35;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    height: 72px;
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.brand-emoji { font-size: 1.6rem; }
+
+.brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--yellow);
+    letter-spacing: -0.5px;
+}
+
+/* Mode tabs */
+.mode-tabs {
+    display: flex;
+    flex: 1;
+    align-self: stretch;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.mode-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--yellow);
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--grey-200);
+    background: transparent;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 0;
+}
+
+.mode-tab:hover {
+    background: rgba(255, 217, 74, 0.15);
+    color: var(--white);
+    border-color: var(--yellow-dark);
+}
+
+.mode-tab.active {
+    background: var(--yellow);
+    color: var(--grey-900);
+    border-color: var(--yellow-dark);
+}
+
+.mode-tab .tab-icon { font-size: 1rem; }
+
+/* "Surprise me!" generate tab — stands apart from scenario tabs */
+.mode-tab.generate-tab {
+    border-color: var(--blue);
+    color: var(--blue-light);
+    flex: 0 0 auto;
+}
+
+.mode-tab.generate-tab:hover {
+    background: rgba(74, 144, 217, 0.2);
+    border-color: var(--blue);
+    color: var(--white);
+}
+
+.mode-tab.generate-tab:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ─── MAIN LAYOUT ────────────────────────── */
+.app-body {
+    display: flex;
+    flex: 1;
+    min-height: 0; /* allow the chat column to constrain & scroll internally */
+    padding: 1.5rem;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ─── LEFT SIDEBAR ───────────────────────── */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sidebar-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--grey-200);
+}
+
+/* ─── MODE SWITCH (Learn / Earn) ─────────── */
+.mode-switch {
+    display: flex;
+    gap: 0.35rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 0.35rem;
+    box-shadow: var(--shadow-sm);
+    border: 2px solid var(--grey-200);
+}
+
+.mode-switch-btn {
+    flex: 1;
+    padding: 0.6rem 0.5rem;
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--grey-600);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mode-switch-btn:hover { background: var(--grey-100); }
+
+.mode-switch-btn[data-mode="learning"].active {
+    background: var(--blue);
+    color: var(--white);
+}
+
+.mode-switch-btn[data-mode="earning"].active {
+    background: var(--yellow);
+    color: var(--grey-900);
+}
+
+/* Practice-mode note + dimmed points in Learning mode */
+.mode-note {
+    display: none;
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    background: var(--blue-light);
+    border-radius: var(--radius-sm);
+    padding: 0.45rem 0.6rem;
+    line-height: 1.4;
+}
+
+body.mode-learning .mode-note { display: block; }
+
+body.mode-learning .points-card .points-value,
+body.mode-learning .points-card .points-star,
+body.mode-learning .points-card .points-label,
+body.mode-learning .points-card .progress-bar-wrap {
+    opacity: 0.35;
+}
+
+.sidebar-card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--grey-600);
+    margin-bottom: 0.75rem;
+}
+
+/* Points card */
+.points-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--grey-900);
+    line-height: 1;
+}
+
+.points-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--grey-600);
+    margin-top: 0.25rem;
+}
+
+.points-star {
+    font-size: 2rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Progress bar */
+.progress-bar-wrap {
+    height: 8px;
+    background: var(--grey-200);
+    border-radius: 99px;
+    margin-top: 0.75rem;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--yellow-dark), var(--yellow));
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 0%;
+}
+
+/* Badges card */
+.badges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.badge-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--yellow-light);
+    border: 2px solid var(--yellow-dark);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--grey-800);
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.no-badges {
+    font-size: 0.85rem;
+    color: var(--grey-600);
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* Tip card */
+.tip-card {
+    background: var(--blue-light);
+    border: 2px solid var(--blue);
+}
+
+.tip-card h3 { color: var(--blue-dark); }
+
+.tip-text {
+    font-size: 0.85rem;
+    color: var(--blue-dark);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* ─── CHAT AREA ──────────────────────────── */
+.chat-wrap {
+    flex: 1;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--grey-200);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* Inner chat wrapper (shown via JS) — keep the scroll constrained to chat-messages */
+#chat-ui { min-height: 0; }
+
+.chat-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 2px solid var(--grey-200);
+    background: var(--grey-50);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.chat-header-emoji { font-size: 1.6rem; }
+
+.chat-header-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--grey-900);
+}
+
+.chat-header-subtitle {
+    font-size: 0.82rem;
+    color: var(--grey-600);
+    font-weight: 600;
+}
+
+/* Empty state */
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem;
+    text-align: center;
+}
+
+.empty-state-emoji { font-size: 4rem; }
+
+.empty-state h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    color: var(--grey-800);
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+    color: var(--grey-600);
+    max-width: 280px;
+    line-height: 1.6;
+}
+
+/* Messages */
+.chat-messages {
+    flex: 1;
+    min-height: 0; /* required so this is the element that scrolls */
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.message {
+    max-width: 75%;
+    animation: fadeUp 0.3s ease-out;
+}
+
+.message-sender {
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.message-bubble {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+/* Bot message */
+.message.bot {
+    align-self: flex-start;
+}
+
+.message.bot .message-sender { color: var(--blue-dark); }
+
+.message.bot .message-bubble {
+    background: var(--grey-100);
+    border: 2px solid var(--grey-200);
+    border-bottom-left-radius: 4px;
+}
+
+/* Teacher (Ms Bot) message — used in Learning mode intros */
+.message.teacher {
+    align-self: flex-start;
+    max-width: 90%;
+}
+
+.message.teacher .message-sender { color: var(--blue-dark); }
+
+.message.teacher .message-bubble {
+    background: var(--blue-light);
+    border: 2px solid var(--blue);
+    border-bottom-left-radius: 4px;
+    color: var(--blue-dark);
+}
+
+/* User message */
+.message.user {
+    align-self: flex-end;
+}
+
+.message.user .message-sender {
+    color: var(--blue-dark);
+    justify-content: flex-end;
+}
+
+.message.user .message-bubble {
+    background: var(--blue);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Guardian message */
+.message.guardian {
+    align-self: center;
+    max-width: 90%;
+    width: 100%;
+}
+
+.message.guardian .message-sender {
+    color: var(--grey-800);
+    justify-content: center;
+}
+
+.message.guardian.safe .message-bubble {
+    background: linear-gradient(135deg, var(--yellow-light), var(--yellow));
+    border: 2px solid var(--yellow-dark);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: var(--grey-900);
+}
+
+.message.guardian.unsafe .message-bubble {
+    background: #FFF0F0;
+    border: 2px solid var(--danger);
+    border-radius: var(--radius-md);
+    text-align: center;
+    color: #C0392B;
+}
+
+/* Image in message */
+.message-image {
+    display: block;
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    margin-top: 0.6rem;
+    border: 2px solid var(--grey-200);
+}
+
+/* ─── RULES PANEL ────────────────────────── */
+.rules-panel {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--grey-200);
+    background: var(--grey-50);
+    flex-shrink: 0;
+}
+
+.rules-col {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+}
+
+.rules-col + .rules-col {
+    border-left: 2px solid var(--grey-200);
+}
+
+.rules-col-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 0.5rem;
+}
+
+.rules-do .rules-col-title  { color: var(--success); }
+.rules-dont .rules-col-title { color: var(--danger); }
+
+.rules-item {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--grey-800);
+    padding: 0.2rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.rules-do .rules-item::before {
+    content: '✓';
+    color: var(--success);
+    font-weight: 900;
+    font-size: 0.9rem;
+}
+
+.rules-dont .rules-item::before {
+    content: '✗';
+    color: var(--danger);
+    font-weight: 900;
+    font-size: 0.9rem;
+}
+
+/* ─── CHAT INPUT ─────────────────────────── */
+.chat-input {
+    padding: 1.25rem 1.5rem;
+    border-top: 2px solid var(--grey-200);
+    background: var(--grey-50);
+    display: flex;
+    gap: 0.75rem;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 0.75rem 1.1rem;
+    border: 2px solid var(--grey-200);
+    border-radius: var(--radius-xl);
+    font-size: 0.95rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    outline: none;
+    background: var(--white);
+    color: var(--grey-900);
+    transition: border-color 0.2s;
+}
+
+.chat-input input:focus {
+    border-color: var(--blue);
+}
+
+.chat-input input:disabled {
+    background: var(--grey-100);
+    cursor: not-allowed;
+}
+
+.chat-input button {
+    padding: 0.75rem 1.5rem;
+    background: var(--yellow);
+    color: var(--grey-900);
+    border: 2px solid var(--yellow-dark);
+    border-radius: var(--radius-xl);
+    font-size: 0.95rem;
+    font-weight: 800;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chat-input button:hover:not(:disabled) {
+    background: var(--yellow-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.chat-input button:disabled {
+    background: var(--grey-200);
+    border-color: var(--grey-300);
+    color: var(--grey-600);
+    cursor: not-allowed;
+}
+
+/* ─── ANIMATIONS ─────────────────────────── */
+@keyframes popIn {
+    0%   { transform: scale(0); opacity: 0; }
+    70%  { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
